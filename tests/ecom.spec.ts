@@ -1,8 +1,9 @@
 import {test} from "@playwright/test"
-import {loginPage} from '.././pageObjects/loginPage'
-import { homePage } from "../pageObjects/homePage"
-import { cartPage } from "../pageObjects/cartPage"
-import { checkoutPage } from "../pageObjects/checkoutPage"
+import {loginPage} from '.././pageobjects/loginPage'
+import { homePage } from "../pageobjects/homePage"
+import { cartPage } from "../pageobjects/cartPage"
+import { checkoutPage } from "../pageobjects/checkoutPage"
+import { orderPage } from "../pageobjects/orderPage"
 
 test('make an order in page object model', async ({page})=>
 {
@@ -14,6 +15,10 @@ test('make an order in page object model', async ({page})=>
     const objCartPage = new cartPage(page)
     await objCartPage.checkout('ADIDAS ORIGINAL')
     const objCheckoutPage = new checkoutPage(page)
-    objCheckoutPage.checkout()
+    await objCheckoutPage.checkout()
+    const objOrderPage = new orderPage(page)
+    let orderId = objOrderPage.verifyOrderDetails()
+    
+
 
 })

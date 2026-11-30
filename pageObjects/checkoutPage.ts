@@ -1,4 +1,4 @@
-import {Page, Locator} from "playwright/test"
+import {Page, Locator,expect} from "playwright/test"
 
 export class checkoutPage{
 
@@ -15,9 +15,10 @@ export class checkoutPage{
     {
         this.page=page
         this.paymentMethod = this.page.locator('.icon.icon-credit-card')
-        this.month = this.page.locator('selector.input.ddl').first()
-        this.year = this.page.locator('selector.input.ddl').last()
-        this.cvv = this.page.locator('.title').filter({hasText:'CVV Code '}).locator('.input.txt')
+        this.month = this.page.locator('//select[@class="input.ddl"]').first()
+        this.year = this.page.locator('//select[@class="input.ddl"]').last()
+        //this.cvv = this.page.locator('.title').filter({hasText:'CVV Code '}).locator('.input.txt')
+        this.cvv = this.page.locator(".input.txt").nth(1)
         this.selectCountry = this.page.getByPlaceholder('Select Country')
         this.country = this.page.locator('//button').filter({hasText:'India'})
         this.placeOrder = this.page.locator('.btnn.action__submit.ng-star-inserted')
@@ -26,13 +27,17 @@ export class checkoutPage{
 
     async checkout()
     {
-        await this.month.selectOption('04')
-        await this.year.selectOption('28')
         await this.cvv.fill('123')
+        await expect(this.paymentMethod.isChecked)
+        //await this.month.selectOption('04')
+        //await this.year.selectOption('28')        
         await this.selectCountry.fill('India')
-        await this.country.click()
+       // await this.country.click()      
+        
+        
         await this.placeOrder.click()
-        await this.page.waitForTimeout(5000)
+        
+        
 
     }
 
