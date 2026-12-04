@@ -51,7 +51,7 @@ test('continue a test where we can hack', async ()=>
 } )
 
 
-test.only('abort', async ({page})=>
+test('abort', async ({page})=>
 {
     //const page = await webContext.newPage()
     await page.goto("https://rahulshettyacademy.com/client/#/auth/login")
