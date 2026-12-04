@@ -22,10 +22,10 @@ export class loginPage
     {
         await this.page.goto("https://rahulshettyacademy.com/client/#/auth/login")
     }
-    async login()
+    async login(username:string,password:string)
     {
-        await this.email.fill('just2code19@gmail.com')
-        await this.password.fill('just2code')
+        await this.email.fill(username)
+        await this.password.fill(password)
         await this.loginButton.click()
         await this.page.waitForURL('https://rahulshettyacademy.com/client/#/dashboard/dash')
         }
