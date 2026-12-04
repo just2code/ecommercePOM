@@ -1,22 +1,21 @@
 import {test} from "@playwright/test"
-import {loginPage} from '.././pageObjects/loginPage'
-import { homePage } from "../pageObjects/homePage"
-import { cartPage } from "../pageObjects/cartPage"
-import { checkoutPage } from "../pageObjects/checkoutPage"
-import { orderPage } from "../pageObjects/orderPage"
+
+import { POManager } from "../pageObjects/POManager"
 
 test('make an order in page object model', async ({page})=>
 {
-    const objLoginPage = new loginPage(page)
+
+    const objPoManager = new POManager(page)    
+    const objLoginPage = objPoManager.getLoginPage(page)
     await objLoginPage.goto()
     await objLoginPage.login()
-    const objHomePage = new homePage(page)
+    const objHomePage = objPoManager.getHomePage(page)
     await objHomePage.selectProduct('ADIDAS ORIGINAL')
-    const objCartPage = new cartPage(page)
+    const objCartPage = objPoManager.getCartPage(page)
     await objCartPage.checkout('ADIDAS ORIGINAL')
-    const objCheckoutPage = new checkoutPage(page)
+    const objCheckoutPage = objPoManager.getCheckoutPage(page)
     await objCheckoutPage.checkout()
-    const objOrderPage = new orderPage(page)
+    const objOrderPage = objPoManager.getOrderPage(page)
     let orderId = await objOrderPage.verifyOrderDetails()
     
 
