@@ -1,5 +1,5 @@
 import {test as base} from "@playwright/test"
-import {loginPage} from "../pageobjects/loginPage"
+import {loginPage} from "../pageObjects/loginPage"
 
 //declare the fixture
 type abercombie={
