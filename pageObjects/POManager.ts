@@ -1,5 +1,5 @@
 import { Page } from "playwright";
-import {loginPage} from "../pageobjects/loginPage"
+import {loginPage} from "../pageObjects/loginPage"
 import { homePage } from "../pageObjects/homePage"
 import { cartPage } from "../pageObjects/cartPage"
 import { checkoutPage } from "../pageObjects/checkoutPage"
