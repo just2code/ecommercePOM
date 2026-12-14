@@ -16,7 +16,7 @@ test.beforeAll(async ({ browser }) => {
     webContext = await browser.newContext({ storageState: "storage.json" })
 })
 
-test('test if no order is there', async () => {
+test('@web test if no order is there', async () => {
 
     const page = await webContext.newPage()
     await page.goto("https://rahulshettyacademy.com/client/#/auth/login")
